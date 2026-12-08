@@ -19,3 +19,8 @@ melanoma_external_256/train/
 # 排除訓練模型權重檔
 *.pth
 *.ckpt
+
+# 其他輸出與雜檔
+dnn_analysis_results*/
+*.db
+*:Zone.Identifier
