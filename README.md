@@ -59,22 +59,22 @@ multimodal-skin-lesion-classification/
 | `logs/` | 每 epoch 紀錄 `{save-name}.txt`、最佳 epoch 明細 `*_best_detail.csv`、`*_metrics.xlsx`、分析圖 `analysis_*.png` |
 | `__pycache__/` | Python 快取 |
 
-### 非必要／建議移出的檔案
+### 已封存的檔案（`backup_code/`）
 
-以下檔案目前在 repo 中，但**不屬於主要實驗流程**，建議刪除或搬到 `backup_code/`（見 [7. 待整理事項](#7-待整理事項)）：
+以下檔案**不屬於主要實驗流程**，已移到 `backup_code/`。該資料夾在 `.gitignore` 中，只保留在本機，不在 GitHub 上（需要時可從 git 歷史找回）：
 
 | 檔案 | 原因 |
 | --- | --- |
 | `efn_mlp_atten_multi_classification.py` | 與 `multi_classification.py` 內容完全相同 |
 | `test.csv`（根目錄） | 與 `melanoma_external_256/test.csv` 完全相同 |
 | `.py` | 舊的 `atten_dataset.py` 被改名殘留，已無程式引用 |
-| `dnn_models.py` | 已無任何訓練腳本 import |
+| `dnn_models.py`（封存為 `dnn_models_root.py`） | 已無任何訓練腳本 import |
 | `train_efn.py` | 早期 BasicCNN baseline，已由 `cnn_train.py` 取代 |
-| `chrue_ver_train.py`、`new_train.py` | Focal Loss 訓練的變體（`new_train.py` 改用 AdamW + CosineAnnealingLR），可視需要合併回 `efn_mlp_orig_focal_train.py` |
+| `chrue_ver_train.py`、`new_train.py` | Focal Loss 訓練的變體（`new_train.py` 改用 AdamW + CosineAnnealingLR） |
 | `mlb_wpa.db`、`wpa_db.py`、`web_wpa.py`、`wpa_re288_calculator.py`、`re288_wpa.csv`、`re288_wpa.csv:Zone.Identifier`、`baseline_wpa_matrix.csv` | 棒球 WPA 專案，與本專案無關 |
 | `note.txt` | 個人指令筆記 |
 | `relience.md` | 實驗對照表，已整合進本 README |
-| `dnn_analysis_results2/`、`2logs/` | 舊的實驗輸出，建議加進 `.gitignore` |
+| `dnn_analysis_results2/`、`2logs/` | 舊的實驗輸出 |
 
 ---
 
@@ -241,8 +241,6 @@ git push origin describe_ur_request
 
 ## 7. 待整理事項
 
-- [ ] 移除或封存「非必要檔案」表中的檔案
 - [ ] 把 `warmup-scheduler`、`focal_loss_torch`、`optuna`、`wandb` 補進 `pytorch_conda.yml`
 - [ ] `Swish` / `GradualWarmupSchedulerV2` 在多個檔案重複定義，可統一從 `models.py` import
-- [ ] `.gitignore` 補上 `dnn_analysis_results2/`、`*.db`、`*:Zone.Identifier`
 - [ ] Stage 2 XGBoost 實驗尚未實作
